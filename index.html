@@ -5,30 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Galeria Profissional WRS</title>
 
+    <!-- Prioriza somente os recursos visuais usados assim que a página abre. -->
+    <link rel="preload" as="image" href="https://i.imgur.com/LYUWaJ2.jpeg" fetchpriority="high">
+    <link rel="preload" as="image" href="https://i.imgur.com/WMStmZZ.png" fetchpriority="high">
+
     <script>
         (function() {
-            const domains = [
-                'https://dl.dropboxusercontent.com',
-                'https://www.dropbox.com',
-                'https://ucarecdn.com',
-                'https://i.imgur.com'
-            ];
-
-            const fragment = document.createDocumentFragment();
-            domains.forEach(url => {
-                const preconnect = document.createElement('link');
-                preconnect.rel = 'preconnect';
-                preconnect.href = url;
-                preconnect.crossOrigin = "anonymous";
-
-                const dnsPrefetch = document.createElement('link');
-                dnsPrefetch.rel = 'dns-prefetch';
-                dnsPrefetch.href = url;
-
-                fragment.appendChild(preconnect);
-                fragment.appendChild(dnsPrefetch);
-            });
-            document.head.appendChild(fragment);
+            // O Imgur fornece as imagens que aparecem na abertura da galeria.
+            const preconnect = document.createElement('link');
+            preconnect.rel = 'preconnect';
+            preconnect.href = 'https://i.imgur.com';
+            preconnect.crossOrigin = 'anonymous';
+            document.head.appendChild(preconnect);
 
             const observerOptions = {
                 root: null,
@@ -624,7 +612,7 @@
 
     <div id="intro-screen">
         <div class="moldura-flutuante">
-            <img src="https://i.imgur.com/WMStmZZ.png" draggable="false">
+            <img src="https://i.imgur.com/WMStmZZ.png" fetchpriority="high" decoding="async" draggable="false">
             <div id="status-dot" title="Verificando status..."></div>
         </div>
 
@@ -1030,7 +1018,9 @@
             });
         }
 
-        window.onload = render;
+        // A estrutura da galeria é criada assim que o HTML já está disponível,
+        // sem esperar imagens, fontes ou outros recursos externos terminarem.
+        render();
     </script>
 </body>
 </html>
