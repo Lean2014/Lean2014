@@ -197,7 +197,7 @@
             clip-path: circle(50%);
         }
 
-        /* Fumaça verde intensa que se espalha pela página */
+        /* Fumaça verde em tela cheia, independente do quadrado do avatar */
         .moldura-flutuante {
             cursor: pointer;
             touch-action: manipulation;
@@ -205,10 +205,14 @@
 
         #tommy-smoke {
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
             overflow: hidden;
             pointer-events: none;
-            z-index: 99999;
+            z-index: 10000;
+            contain: layout style;
         }
 
         .smoke-puff {
@@ -218,19 +222,23 @@
             width: var(--smoke-size);
             height: var(--smoke-size);
             border-radius: 50%;
-            background:
-                radial-gradient(circle, rgba(210,255,195,.76) 0%, rgba(80,255,35,.54) 25%, rgba(30,205,35,.30) 52%, rgba(10,130,25,.10) 70%, transparent 78%);
+            background: radial-gradient(circle,
+                rgba(210,255,195,.72) 0%,
+                rgba(80,255,35,.46) 28%,
+                rgba(30,205,35,.24) 55%,
+                rgba(10,130,25,.07) 72%,
+                transparent 78%);
             filter: blur(var(--smoke-blur));
             opacity: 0;
-            transform: translate(-50%, -50%) scale(.28);
-            animation: tommySmokeSpread var(--smoke-duration) cubic-bezier(.16,.62,.35,1) forwards;
+            transform: translate(-50%, -50%) scale(.3);
+            animation: tommySmokeSpread var(--smoke-duration) ease-out forwards;
             will-change: transform, opacity;
         }
 
         @keyframes tommySmokeSpread {
-            0% { opacity: 0; transform: translate(-50%, -50%) scale(.25); }
-            12% { opacity: .88; }
-            58% { opacity: .58; }
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
+            14% { opacity: .82; }
+            60% { opacity: .48; }
             100% {
                 opacity: 0;
                 transform: translate(calc(-50% + var(--smoke-drift-x)), calc(-50% + var(--smoke-drift-y))) scale(var(--smoke-end-scale));
@@ -238,7 +246,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .smoke-puff { animation-duration: 900ms !important; }
+            .smoke-puff { animation-duration: 1100ms !important; }
         }
 
         #status-dot {
@@ -830,24 +838,29 @@
         }, { passive: true });
         }
 
-        // Fumaça verde intensa: espalha pela página toda e desaparece sozinha.
+        // Fumaça verde em toda a janela. A camada é movida para o body
+        // para não ser cortada pelo quadrado do avatar (overflow:hidden).
         (function setupTommySmoke() {
             const frame = document.querySelector('.moldura-flutuante');
             const smokeLayer = document.getElementById('tommy-smoke');
             if (!frame || !smokeLayer) return;
 
+            document.body.appendChild(smokeLayer);
+
             let smokeInterval = null;
             let holdDelay = null;
             let activePointerId = null;
-            let burstTimeouts = [];
+            const maxParticles = 76;
 
             function createSmokeCloud(amount) {
                 const rect = frame.getBoundingClientRect();
                 const originX = rect.left + rect.width / 2;
                 const originY = rect.top + rect.height / 2;
+                const vw = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
+                const vh = Math.max(document.documentElement.clientHeight, window.innerHeight || 0);
 
-                // Limite de segurança para manter o efeito fluido mesmo em celulares.
-                const maxParticles = 180;
+                // Limita partículas e descarta as mais antigas para evitar travamentos.
+                amount = Math.min(amount, maxParticles);
                 while (smokeLayer.childElementCount + amount > maxParticles) {
                     if (!smokeLayer.firstElementChild) break;
                     smokeLayer.firstElementChild.remove();
@@ -857,24 +870,26 @@
                     const puff = document.createElement('span');
                     puff.className = 'smoke-puff';
 
-                    // Nuvem nasce no Tommy e se espalha em todas as direções.
                     const angle = Math.random() * Math.PI * 2;
-                    const distance = Math.random() * 110;
-                    const x = originX + Math.cos(angle) * distance;
-                    const y = originY + Math.sin(angle) * distance;
-                    const size = 100 + Math.random() * 210;
-                    const duration = 2200 + Math.random() * 2200;
-                    const driftX = (Math.cos(angle) * (180 + Math.random() * 520) + (Math.random() - .5) * 240);
-                    const driftY = (Math.sin(angle) * (180 + Math.random() * 520) - 100 - Math.random() * 300);
+                    const startRadius = Math.random() * 65;
+                    const x = originX + Math.cos(angle) * startRadius;
+                    const y = originY + Math.sin(angle) * startRadius;
+
+                    // Cada nuvem viaja em direção a uma região diferente da tela.
+                    const reach = Math.max(vw, vh) * (.48 + Math.random() * .42);
+                    const driftX = Math.cos(angle) * reach + (Math.random() - .5) * vw * .45;
+                    const driftY = Math.sin(angle) * reach + (Math.random() - .5) * vh * .45;
+                    const size = 90 + Math.random() * 125;
+                    const duration = 1900 + Math.random() * 1500;
 
                     puff.style.setProperty('--smoke-x', x.toFixed(1) + 'px');
                     puff.style.setProperty('--smoke-y', y.toFixed(1) + 'px');
                     puff.style.setProperty('--smoke-size', size.toFixed(0) + 'px');
                     puff.style.setProperty('--smoke-duration', duration.toFixed(0) + 'ms');
-                    puff.style.setProperty('--smoke-blur', (18 + Math.random() * 25).toFixed(0) + 'px');
+                    puff.style.setProperty('--smoke-blur', (10 + Math.random() * 10).toFixed(0) + 'px');
                     puff.style.setProperty('--smoke-drift-x', driftX.toFixed(0) + 'px');
                     puff.style.setProperty('--smoke-drift-y', driftY.toFixed(0) + 'px');
-                    puff.style.setProperty('--smoke-end-scale', (2.2 + Math.random() * 2.8).toFixed(2));
+                    puff.style.setProperty('--smoke-end-scale', (2.0 + Math.random() * 1.5).toFixed(2));
                     smokeLayer.appendChild(puff);
                     puff.addEventListener('animationend', () => puff.remove(), { once: true });
                 }
@@ -893,11 +908,10 @@
             }
 
             function startBurst() {
-                // Rajada forte inicial, seguida por novas ondas para cobrir a tela.
-                createSmokeCloud(34);
-                [100, 260, 460, 700].forEach((delay, index) => {
-                    const timeout = setTimeout(() => createSmokeCloud(22 - index * 2), delay);
-                    burstTimeouts.push(timeout);
+                // Clique único: várias ondas que se espalham pela tela inteira.
+                createSmokeCloud(24);
+                [130, 320, 560].forEach((delay, index) => {
+                    setTimeout(() => createSmokeCloud(14 - index * 2), delay);
                 });
             }
 
@@ -909,14 +923,17 @@
 
                 holdDelay = setTimeout(() => {
                     if (activePointerId === event.pointerId) {
-                        smokeInterval = setInterval(() => createSmokeCloud(18), 120);
+                        // Segurar: rajadas contínuas, sem acumular partículas infinitamente.
+                        smokeInterval = setInterval(() => createSmokeCloud(8), 170);
                     }
-                }, 180);
+                }, 220);
 
-                frame.setPointerCapture?.(event.pointerId);
+                if (frame.setPointerCapture) {
+                    try { frame.setPointerCapture(event.pointerId); } catch (_) {}
+                }
             });
 
-            function finishPress(event) {
+            function finishPress() {
                 if (activePointerId === null) return;
                 stopSmoke();
             }
