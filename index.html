@@ -311,3 +311,726 @@
             -webkit-text-fill-color: transparent;
             animation: moveGradient 5s linear infinite;
         }
+
+        .main-wrapper {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .nav-container {
+            display: flex;
+            flex-direction: column;
+            width: 250px;
+            gap: 8px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.4);
+            border-right: 1px solid var(--neon-green);
+            z-index: 20;
+            overflow-y: auto;
+            overflow-x: hidden;
+            flex-shrink: 0;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+        }
+
+        .nav-hidden .nav-container {
+            transform: translateX(-100%);
+            position: absolute;
+        }
+
+        .nav-btn {
+            background: var(--deep-green-bar);
+            border: 1px solid rgba(25, 110, 20, 0.5);
+            padding: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            color: white;
+            text-align: left;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 20px var(--neon-green);
+            background: rgba(57, 255, 20, 0.3);
+            transform: translateX(8px);
+        }
+
+        .nav-btn span {
+            background: linear-gradient(to right, #39FF14, #ffffff, #39FF14, #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: moveGradient 3s linear infinite;
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            z-index: 15;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+        }
+
+        .btn-voltar {
+            display: none;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            font-size: 14px;
+            background: var(--deep-green-bar);
+            border: 1px solid var(--neon-green);
+            color: white;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 4px;
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+
+        .nav-hidden .btn-voltar { display: inline-block; }
+
+        .section { display: none; width: 100%; overflow-x: hidden; }
+        .section.active { display: block; }
+
+        #inicio, #ids, #gifs, #player {
+            max-height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-right: 5px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .grid-container {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        }
+
+        .grid-gifs {
+            display: grid;
+            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(34, 34, 34, 0.5);
+            border-radius: 4px;
+            overflow: hidden;
+            text-align: center;
+            cursor: zoom-in;
+            transition: 0.3s;
+            min-height: 100px;
+        }
+
+        .card:hover {
+            border-color: var(--neon-green);
+            transform: scale(1.05);
+            box-shadow: 0 0 25px var(--neon-green);
+            background: rgba(17, 17, 17, 0.8);
+        }
+
+        .card img { width: 100%; display: block; opacity: 0; }
+
+        .card .label {
+            padding: 5px;
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: #fff;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .info-cards { grid-template-columns: 1fr; }
+            .info-card.full-width { grid-column: 1; }
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(34, 34, 34, 0.5);
+            padding: 20px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            word-wrap: break-word;
+        }
+
+        .info-card:hover {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 20px var(--neon-green);
+            transform: scale(1.01);
+            background: rgba(17, 17, 17, 0.7);
+        }
+
+        .info-card.full-width { grid-column: 1 / span 2; }
+
+        .info-card h3 {
+            margin-top: 0;
+            text-transform: uppercase;
+            background: linear-gradient(-45deg, #39FF14, #ffffff, #39FF14, #ffffff);
+            background-size: 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: moveGradient 4s linear infinite;
+        }
+
+        .marquee-container {
+            background: var(--deep-green-bar);
+            border: 1px solid rgba(25, 110, 20, 0.5);
+            width: 100%;
+            overflow: hidden;
+            margin-bottom: 20px;
+            padding: 15px 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            white-space: nowrap;
+            position: absolute;
+            will-change: transform;
+            animation: linear-scroll-inside 15s linear infinite;
+        }
+
+        .texto-animado {
+            font-weight: bold;
+            font-size: 22px;
+            background: linear-gradient(to right, #39FF14, #ffffff, #39FF14, #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: moveGradient 3s linear infinite;
+            padding: 0 10px;
+        }
+
+        @keyframes linear-scroll-inside {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        @keyframes moveGradient {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .player-container {
+            max-width: 400px;
+            margin: 20px auto;
+            background: var(--card-bg);
+            border: 2px solid var(--neon-green);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 0 20px var(--neon-green);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .track-marquee {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 10px 0;
+            margin-bottom: 20px;
+            position: relative;
+            height: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        .track-name, .vol-label {
+            display: inline-block;
+            font-weight: bold;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #39FF14, #ffffff, #39FF14, #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: moveGradient 3s linear infinite;
+        }
+
+        .track-name {
+            position: absolute;
+            will-change: transform;
+            animation: linear-scroll-inside 20s linear infinite, moveGradient 3s linear infinite;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 80%;
+            max-height: 80%;
+            border: 2px solid var(--neon-green);
+        }
+
+        .exclusive-footer {
+            margin-top: auto;
+            padding-top: 15px;
+            text-align: center;
+            font-size: 9px;
+            font-weight: bold;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #39FF14, #ffffff, #39FF14, #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: moveGradient 3s linear infinite;
+        }
+    </style>
+</head>
+
+<body oncontextmenu="showAlert(); return false;">
+
+    <div id="copyright-alert" class="copy-alert">
+        <h3>COPYRIGHT - ACESSO PROIBIDO</h3>
+        <p>Propriedade de Tommy (1533393338)</p>
+    </div>
+
+    <div id="intro-screen">
+        <div class="moldura-flutuante">
+            <img src="https://i.imgur.com/WMStmZZ.png" draggable="false">
+            <div id="status-dot" title="Verificando status..."></div>
+        </div>
+
+        <button class="btn-entrar" onclick="entrarGaleria()">Entrar</button>
+        <button class="btn-xat" onclick="toggleXatMenu()">Xat</button>
+
+        <div id="xat-menu" class="xat-submenu">
+            <div onclick="irPara('https://xat.com/trade')" class="xat-link">Xat Trade</div>
+        </div>
+    </div>
+
+    <div class="perfil-header">
+        <h1>(100) EDITABLES GIF 4D</h1>
+        <p>10K XATS</p>
+    </div>
+
+    <div class="main-wrapper" id="mainWrapper">
+        <div class="nav-container">
+            <button class="nav-btn active" onclick="showTab('inicio')"><span>Início</span></button>
+            <button class="nav-btn" onclick="showTab('ids')"><span>IDs</span></button>
+            <button class="nav-btn" onclick="showTab('gifs')"><span>GIFS</span></button>
+            <button class="nav-btn" onclick="showTab('player')"><span>Player</span></button>
+
+            <div class="exclusive-footer">
+                © 2026 Design Tommy — Todos os direitos reservados. (1533393338)
+            </div>
+        </div>
+
+        <div class="content-area">
+            <button class="btn-voltar" onclick="voltarMenu()">« Voltar para o Menu</button>
+
+            <div id="inicio" class="section active">
+                <div class="info-cards">
+                    <div class="info-card full-width">
+                        <h3>Bem-vindo à Galeria de Gifs</h3>
+                        <p>Selecione uma opção no menu ao lado para explorar o conteúdo.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ids" class="section">
+                <div class="info-cards">
+                    <div class="info-card full-width">
+                        <h3>Sell ID 10 Digts (Never used)</h3>
+                        <p id="ids-venda">
+                            <strong>[SOLD]</strong><br>
+                            (1553333003), (1553333005), (1549203020), (1533393573), (1529202505)
+                            <br><br>
+                            <strong>[AVAILABLE - 10 DIGITS]</strong><br>
+                            1560555505, 1553333013, 1553333024, 1553333027, 1553333040, 1553333464, 1553333484, 1553333491, 1553332945, 1553333505, 1553333903, 1553343008, 1553343001, 1553339558, 1553344044, 1553345337, 1553347788, 1553350001, 1553350006, 1553350010, 1553350022, 1553350025, 1553350080, 1549200800, 1549200822, 1549200844, 1549200900, 1549200921, 1549201022, 1549201027, 1549201031, 1549201138, 1557799002, 1529199110, 1529199070, 1529199294, 1529199883, 1547821110, 1547821112, 1533393318, 1533393344, 1533393400, 1533393418, 1533393474, 1533393491, 1533393508, 1533393543, 1533393546, 1533393570, 1533393580, 1533393587, 1533393591, 1533393595, 1533393601, 1533393606, 1529199885, 1533394373, 1533394377, 1529202400, 1529202425, 1529202530, 1529204010, 1529202785, 1560666044, 1560666646, 1560666686, 1560666676, 1560666689, 1560666693, 1560640060, 1560525260, 1529203544, 1529203178, 1529203334, 1553333494, 1553333579, 1553342014, 1553349911, 1553350019, 1553358001, 1553358004, 1549200788, 1553366005, 1553347776, 1533393277, 1533393300, 1529200133, 1529202490, 1533394241, 1533393639, 1533394323, 1533393635, 1533393141, 1533394000, 1552015343, 1552015251, 1547820900, 1552015200, 1552015147, 1552015145, 1557799021, 1557799033, 1557788921, 1557776683, 1557733214, 1557771518, 1549303238, 1553473771, 1553382335, 1553379909, 1553377996, 1553368939, 1553367700, 1553366020, 1549171706, 1553361002, 1549208099, 1549202628, 1549202625, 1553396919, 1549202188, 1549202166, 1549201767, 1549201765, 1549201363, 1549201355, 1549201141, 1549200949, 1549200870, 1553358009, 1553358007, 1553356878, 1549155545, 1553349904, 1549155586, 1549155570, 1549155560, 1553347799, 1553347779, 1553345350, 1553345344, 1553345060, 1553343736, 1553343733, 1553343723, 1553343013, 1553342448, 1553339348, 1553339563, 1553339371, 1553339387, 1553339366, 1553338668, 1553338633, 1553339355, 1553338688, 1553338090, 1553337479, 1553335233, 1553335220, 1553333908, 1553332927, 1553327338, 1553327323, 1553322031, 1553329282
+                    </div>
+                </div>
+            </div>
+
+            <div id="gifs" class="section"></div>
+
+            <div id="player" class="section">
+                <div class="player-container">
+                    <div class="track-marquee">
+                        <span id="trackName" class="track-name">Selecione uma música...</span>
+                    </div>
+
+                    <div style="display:flex; justify-content:center; align-items:center; gap:10px;">
+                        <button class="nav-btn" style="padding:10px" onclick="prevTrack()">«</button>
+                        <button class="nav-btn" style="padding:10px" id="playBtn" onclick="togglePlay()">▶</button>
+                        <button class="nav-btn" style="padding:10px" onclick="nextTrack()">»</button>
+
+                        <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;">
+                            <span class="vol-label" style="font-size: 10px;">Vol</span>
+                            <button class="nav-btn" style="padding:10px 5px; width:38px; text-align:center; font-size:11px;" id="volBtn" onclick="cycleVolume()">50%</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalZoom" class="modal" onclick="closeZoom()">
+        <img class="modal-content" id="imgZoom" draggable="false">
+    </div>
+
+    <script>
+        let lastStarTime = 0;
+        const activeCursorStars = new Set();
+        document.addEventListener('pointermove', function(e) {
+            const now = performance.now();
+
+            // Limita a criação de partículas para evitar excesso de elementos no DOM.
+            if (now - lastStarTime < 30 || document.hidden) return;
+            lastStarTime = now;
+
+            const star = document.createElement('div');
+            star.classList.add('cursor-star');
+            star.style.left = e.pageX + 'px';
+            star.style.top = e.pageY + 'px';
+
+            // Mantém um limite de partículas simultâneas sem remover o efeito visual.
+            if (activeCursorStars.size >= 30) {
+                const oldestStar = activeCursorStars.values().next().value;
+                if (oldestStar) {
+                    oldestStar.remove();
+                    activeCursorStars.delete(oldestStar);
+                }
+            }
+
+            activeCursorStars.add(star);
+            document.body.appendChild(star);
+
+            setTimeout(() => {
+                star.remove();
+                activeCursorStars.delete(star);
+            }, 700);
+        }, { passive: true });
+
+        // Bloqueia o arrasto de imagens no nível global
+        document.addEventListener('dragstart', function(e) {
+            if (e.target.tagName === 'IMG') {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        function irPara(url) {
+            window.open(url, '_blank');
+        }
+
+        let statusRequestInFlight = false;
+
+        async function updateStatus() {
+            const dot = document.getElementById('status-dot');
+            if (!dot || statusRequestInFlight) return;
+
+            statusRequestInFlight = true;
+            const targetUrl = 'https://illuxat.com/api/online/TommySheLby';
+
+            async function fetchStatus(url) {
+                const res = await fetch(url);
+                return await res.json();
+            }
+
+            try {
+                let json;
+
+                try {
+                    json = await fetchStatus(targetUrl);
+                } catch (e) {
+                    json = await fetchStatus('https://corsproxy.io/?' + encodeURIComponent(targetUrl));
+                }
+
+                let statusVal = "";
+
+                if (typeof json === 'object' && json !== null) {
+                    if (json.data && json.data.status) statusVal = json.data.status;
+                    else if (json.status) statusVal = json.status;
+                    else if (json.online !== undefined) statusVal = json.online ? "online" : "offline";
+                    else if (json.isOnline !== undefined) statusVal = json.isOnline ? "online" : "offline";
+                }
+
+                const isOnline =
+                    String(statusVal).toLowerCase() === 'online' ||
+                    statusVal === true ||
+                    statusVal === 1;
+
+                if (isOnline) {
+                    dot.style.backgroundColor = "#22c55e";
+                    dot.title = "Online no xat";
+                } else {
+                    dot.style.backgroundColor = "#ef4444";
+                    dot.title = "Offline no xat";
+                }
+            } catch (e) {
+                console.error("Erro ao carregar status:", e);
+                dot.style.backgroundColor = "#9e9e9e";
+                dot.title = "Indisponível";
+            } finally {
+                statusRequestInFlight = false;
+            }
+        }
+
+        setInterval(updateStatus, 30000);
+
+        function toggleXatMenu() {
+            const menu = document.getElementById('xat-menu');
+            menu.style.display = (menu.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function showAlert() {
+            const alertBox = document.getElementById('copyright-alert');
+            alertBox.style.display = 'block';
+            setTimeout(() => {
+                alertBox.style.display = 'none';
+            }, 2500);
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (
+                (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83)) ||
+                e.keyCode === 123 ||
+                (e.ctrlKey && e.shiftKey && e.keyCode === 73)
+            ) {
+                showAlert();
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // Player de Música
+        const playlist = [
+            {
+                name: "Neoni - Carry on Wayward Son",
+                url: "https://www.dropbox.com/scl/fi/55a1awegvjnlt8i1atia9/Neoni-Carry-on-Wayward-Son.mp3?rlkey=8v9te2igxtxt7p40xlhlls697&st=ths9my02&raw=1"
+            },
+            {
+                name: "Lukas Graham - 7 Years",
+                url: "https://www.dropbox.com/scl/fi/e49kcnpxz99aej767r3gn/Lukas-Graham-7-Years.mp3?rlkey=7q32myx2mhm1xqnl9v82us6v1&st=j0fknfqk&raw=1"
+            },
+            {
+                name: "OneRepublic - Counting Stars",
+                url: "https://www.dropbox.com/scl/fi/0oynubgpuxx3098p8lgn9/OneRepublic-Counting-Stars.mp3?rlkey=up1vcphxao6714ko2kc10b10z&st=4qkuh835&raw=1"
+            },
+            {
+                name: "The Sound of Silence – Rising to the Night",
+                url: "https://dl.dropboxusercontent.com/scl/fi/2y9zhx5zjsdxg3zljc2f9/sound-of-silence.mp3?rlkey=88zg0td3loy40uxmcm9rnk1jt&raw=1"
+            },
+            {
+                name: "Punic NTPV GodDamn e Phonk King - Peito Cheio",
+                url: "https://www.dropbox.com/scl/fi/p20gy4mcae9fjzs4ksv7x/Punic-NTPV-GodDamn-e-Phonk-King-Peito-Cheio.mp3?rlkey=nv0bi08m6iumyj68qxc5ucdty&st=uj8mewni&raw=1"
+            },
+            {
+                name: "Teddy Swims - Lose Control",
+                url: "https://www.dropbox.com/scl/fi/o3qam7tz7avp9zjmgr52m/Teddy-Swims-Lose-Control.mp3?rlkey=im86yd8l4ftrn43igvtueij2b&st=779tsr5s&raw=1"
+            }
+        ];
+
+        let currentTrack = 0;
+        const audio = new Audio();
+        audio.volume = 0.5;
+
+        function cycleVolume() {
+            if (audio.volume === 0.0) {
+                audio.volume = 0.5;
+                document.getElementById('volBtn').innerText = "50%";
+            } else if (audio.volume === 0.5) {
+                audio.volume = 1.0;
+                document.getElementById('volBtn').innerText = "100%";
+            } else {
+                audio.volume = 0.0;
+                document.getElementById('volBtn').innerText = "0%";
+            }
+        }
+
+        function entrarGaleria() {
+            const intro = document.getElementById('intro-screen');
+            intro.style.opacity = '0';
+            intro.style.transform = 'scale(1.1)';
+            intro.style.visibility = 'hidden';
+
+            setTimeout(() => {
+                intro.style.display = 'none';
+            }, 1000);
+
+            togglePlay();
+        }
+
+        function showTab(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+            const target = document.getElementById(id);
+
+            if (target) {
+                target.classList.add('active');
+                target.scrollTop = 0;
+                document.querySelector('.content-area').scrollTop = 0;
+            }
+
+            const buttons = document.querySelectorAll('.nav-btn');
+
+            buttons.forEach(btn => {
+                if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(id)) {
+                    btn.classList.add('active');
+                }
+            });
+
+            if (window.innerWidth <= 768) {
+                document.getElementById('mainWrapper').classList.add('nav-hidden');
+            }
+        }
+
+        function voltarMenu() {
+            document.getElementById('mainWrapper').classList.remove('nav-hidden');
+        }
+
+        function loadTrack(i) {
+            audio.src = playlist[i].url;
+            document.getElementById('trackName').innerText = playlist[i].name;
+        }
+
+        function togglePlay() {
+            if (audio.paused) {
+                if (!audio.src) loadTrack(currentTrack);
+                audio.play().catch(e => {});
+                document.getElementById('playBtn').innerText = '||';
+            } else {
+                audio.pause();
+                document.getElementById('playBtn').innerText = '▶';
+            }
+        }
+
+        function nextTrack() {
+            currentTrack = (currentTrack + 1) % playlist.length;
+            loadTrack(currentTrack);
+            audio.play();
+            document.getElementById('playBtn').innerText = '||';
+        }
+
+        function prevTrack() {
+            currentTrack = (currentTrack - 1 + playlist.length) % playlist.length;
+            loadTrack(currentTrack);
+            audio.play();
+            document.getElementById('playBtn').innerText = '||';
+        }
+
+        audio.onended = nextTrack;
+
+        function openZoom(src) {
+            document.getElementById("imgZoom").src = src;
+            document.getElementById("modalZoom").style.display = "flex";
+        }
+
+        function closeZoom() {
+            document.getElementById("modalZoom").style.display = "none";
+        }
+
+        function render() {
+            updateStatus();
+
+            const gifSec = document.getElementById('gifs');
+
+            const dataGifs = [
+                {
+                    marquee: " After Effects - Nome e Foto - 300 XATS ",
+                    prefix: "After - ",
+                    ids: [
+                        "k21g4fQ", "qQB5w4C", "DA0VYtJ", "jrQMS1Q", "R7sOEoQ",
+                        "N0FdNiy", "Lwk0DWm", "uOwOmwM", "u0Cse5Q", "ioDaClP",
+                        "PD03EYd", "HVFwoO9", "ueBRxvV", "XkwoKCf", "ULcq67R",
+                        "afxBCK8", "NKjJIGs", "xDhKvCC", "vvcOaEK", "ups9FgX",
+                        "JeY6A7M", "zDyoEgZ", "0FklDw9", "FX6gdFw", "V3LO0YG",
+                        "r9yfJNZ", "R3sO6Dv", "P8DpN4L", "fRfZuO7", "BPgPihm",
+                        "5HxfNaB", "FILAVQP", "5IoR515", "KUQ1WsX", "ZuaO9n5",
+                        "eYUpRds", "EkhA4lw", "ufOP9QG", "w2URYst", "1uMiE0k",
+                        "JQaMJ7U", "JeVcLkk", "un368jG", "LaClQL2", "l3Az3Nz",
+                        "8ME12WB", "SWSOcvf", "HizA7mV", "HnIaNDX", "bStEaxn",
+                        "CgwrMHf", "MtDrchh", "P4UINMY", "F0ujERT", "lHdM40L",
+                        "vWKX5Fb", "UHq0679", "2tRaU1S", "XQJ8R9h", "n4sAIhn",
+                        "LaJAK5L", "RIDkkSc", "ogHzac1", "aV63fjn", "tSuJOKg",
+                        "MxeKAfQ", "A4chzU3", "bAXpFow", "d1wToYT", "IXCqwlR",
+                        "kv1EWDW", "FIulKIF", "qLhMZAE", "R9nl6Ch", "A7x7PhX",
+                        "XU4klcy", "DRUBV0y", "geacP52", "lNh2rdL", "rS3PItx",
+                        "AzuyKg4", "aT6Rk4H", "0uZHgJW", "cyLfXAp", "omfCtkk",
+                        "lbauLSs", "s1rQrgg", "WNwfYTh", "XO8NzcJ", "6orVlLG",
+                        "Ocbami8", "oiVshBX", "bIP35gN"
+                    ]
+                },
+                {
+                    marquee: " After Effects  (Dj) - Nome e Foto - 300 XATS ",
+                    prefix: "DJ - ",
+                    ids: ["Bj6WFKZ", "GGrjZnE", "jJefFUv", "tesP8Me", "VRBqDtS", "WnnPvsU"]
+                },
+                {
+                    marquee: " After Effects  (Halloween) - Nome e Foto - 300 XATS ",
+                    prefix: "Hallo - ",
+                    ids: ["tYerofL", "DhJDXHE", "w3rSXf6", "9nHfmtZ", "61Eafym", "4ON7Gu0"]
+                },
+                {
+                    marquee: " After Effects  (Natal) - Nome e Foto - 350 XATS ",
+                    prefix: "Xmas - ",
+                    ids: ["79ymrS9", "FOyoZu1", "rIs0a2w", "4USFEwb", "5vvU8qn", "gkkJfJF", "sGTuj5r", "YxNQHkR", "suxa8Wj", "AkjSAFo", "vascpRD"]
+                }
+            ];
+
+            let gifsHTML = "";
+
+            dataGifs.forEach(sec => {
+                let h = `<div class="marquee-container"><div class="marquee-content"><span class="texto-animado">${sec.marquee}</span></div></div><div class="grid-gifs">`;
+
+                sec.ids.forEach((id, i) => {
+                    h += `<div class="card" onclick="openZoom('https://i.imgur.com/${id}.gif')"><img data-src="https://i.imgur.com/${id}.gif" class="lazy" draggable="false"><div class="label">${sec.prefix}${i+1}</div></div>`;
+                });
+
+                h += `</div>`;
+                gifsHTML += h;
+            });
+
+            // Insere todas as categorias de uma vez, evitando reconstruir o DOM a cada grupo.
+            gifSec.innerHTML = gifsHTML;
+
+            const lazyImages = document.querySelectorAll('img.lazy');
+
+            lazyImages.forEach((img) => {
+                window.observer.observe(img);
+            });
+        }
+
+        window.onload = render;
+    </script>
+</body>
+</html>
