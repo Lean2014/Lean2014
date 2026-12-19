@@ -64,9 +64,14 @@ img{content-visibility:auto;contain-intrinsic-size:300px 300px;image-rendering:-
 .nav-container::-webkit-scrollbar,.content-area::-webkit-scrollbar,#inicio::-webkit-scrollbar,#ids::-webkit-scrollbar,#gifs::-webkit-scrollbar,#player::-webkit-scrollbar{width:7px}.nav-container::-webkit-scrollbar-thumb,.content-area::-webkit-scrollbar-thumb,#inicio::-webkit-scrollbar-thumb,#ids::-webkit-scrollbar-thumb,#gifs::-webkit-scrollbar-thumb,#player::-webkit-scrollbar-thumb{background:var(--neon-green);border-radius:10px}
 .copy-alert{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(5,5,5,.97);border:2px solid var(--neon-green);padding:28px;z-index:10000;text-align:center;box-shadow:0 0 35px #39ff1480;border-radius:16px;min-width:280px}.copy-alert h3{margin:0 0 10px;color:var(--neon-green)}.copy-alert p{color:white;font-weight:bold;font-size:13px}
 #intro-screen{position:fixed;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.88),rgba(0,20,4,.7)),url('https://i.imgur.com/LYUWaJ2.jpeg') center/cover no-repeat;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Segoe UI',sans-serif;transition:opacity 1s ease,transform 1s ease,visibility 1s;gap:12px;padding:24px}
-.intro-panel{width:min(92vw,470px);padding:30px 28px 26px;text-align:center;border:1px solid rgba(57,255,20,.65);border-radius:26px;background:rgba(0,0,0,.68);box-shadow:0 0 45px rgba(57,255,20,.18),inset 0 0 25px rgba(57,255,20,.06);backdrop-filter:blur(12px)}
-.intro-kicker{color:var(--neon-green);font-size:11px;letter-spacing:5px;font-weight:800;text-transform:uppercase;margin:0 0 18px}.moldura-flutuante{position:relative;width:clamp(145px,24vw,205px);height:clamp(145px,24vw,205px);margin:0 auto 18px;border:3px solid var(--neon-green);border-radius:50%;overflow:hidden;box-shadow:0 0 28px #39ff1480;animation:float 3s ease-in-out infinite;background:#030603}.moldura-flutuante img{width:100%;height:100%;object-fit:cover;border-radius:50%}#tommy-smoke{position:fixed;inset:0;width:100vw;height:100vh;overflow:hidden;pointer-events:none;z-index:10000;contain:layout style}.smoke-puff{position:absolute;left:var(--smoke-x);top:var(--smoke-y);width:var(--smoke-size);height:var(--smoke-size);border-radius:50%;background:radial-gradient(circle,rgba(210,255,195,.72),rgba(80,255,35,.46) 28%,rgba(30,205,35,.24) 55%,rgba(10,130,25,.07) 72%,transparent 78%);filter:blur(var(--smoke-blur));opacity:0;transform:translate(-50%,-50%) scale(.3);animation:tommySmokeSpread var(--smoke-duration) ease-out forwards;will-change:transform,opacity}@keyframes tommySmokeSpread{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}14%{opacity:.82}60%{opacity:.48}100%{opacity:0;transform:translate(calc(-50% + var(--smoke-drift-x)),calc(-50% + var(--smoke-drift-y))) scale(var(--smoke-end-scale))}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes moveGradient{0%{background-position:0% center}100%{background-position:200% center}}
-#status-dot{position:absolute;bottom:9px;right:9px;width:17px;height:17px;border-radius:50%;border:3px solid white;box-shadow:0 2px 4px #0008;background:#9e9e9e;z-index:10}
+.intro-panel{width:min(92vw,470px);padding:30px 28px 26px;text-align:center;border:1px solid rgba(57,255,20,.65);border-radius:26px;background:rgba(0,0,0,.38);box-shadow:0 0 45px rgba(57,255,20,.18),inset 0 0 25px rgba(57,255,20,.06);backdrop-filter:blur(8px)}
+.intro-kicker{color:var(--neon-green);font-size:11px;letter-spacing:5px;font-weight:800;text-transform:uppercase;margin:0 0 15px}.moldura-flutuante{position:relative;width:clamp(145px,24vw,205px);height:clamp(145px,24vw,205px);margin:0 auto 18px;border:3px solid var(--neon-green);border-radius:50%;overflow:hidden;box-shadow:0 0 28px #39ff1480;animation:float 3s ease-in-out infinite;background:#030603}.moldura-flutuante img{width:100%;height:100%;object-fit:cover;border-radius:50%}#tommy-smoke{position:fixed;inset:0;width:100vw;height:100vh;overflow:hidden;pointer-events:none;z-index:10000;contain:layout style}.smoke-puff{position:absolute;left:var(--smoke-x);top:var(--smoke-y);width:var(--smoke-size);height:var(--smoke-size);border-radius:50%;background:radial-gradient(circle,rgba(210,255,195,.72),rgba(80,255,35,.46) 28%,rgba(30,205,35,.24) 55%,rgba(10,130,25,.07) 72%,transparent 78%);filter:blur(var(--smoke-blur));opacity:0;transform:translate(-50%,-50%) scale(.3);animation:tommySmokeSpread var(--smoke-duration) ease-out forwards;will-change:transform,opacity}@keyframes tommySmokeSpread{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}14%{opacity:.82}60%{opacity:.48}100%{opacity:0;transform:translate(calc(-50% + var(--smoke-drift-x)),calc(-50% + var(--smoke-drift-y))) scale(var(--smoke-end-scale))}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes moveGradient{0%{background-position:0% center}100%{background-position:200% center}}
+.intro-profile-row{display:flex;align-items:center;justify-content:center;gap:22px;margin:0 auto 18px;max-width:100%}
+.xat-status{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:125px;padding:13px 15px;border:1px solid rgba(57,255,20,.35);border-radius:14px;background:rgba(0,12,2,.72);box-shadow:0 0 18px rgba(57,255,20,.12)}
+#status-dot{display:inline-block;width:16px;height:16px;flex:0 0 16px;border-radius:50%;border:3px solid white;box-shadow:0 0 10px #0009;background:#9e9e9e;transition:background-color .5s ease}
+#status-text{font-size:13px;font-weight:900;color:#fff;letter-spacing:.5px}
+.xat-status small{font-size:9px;letter-spacing:2px;color:var(--neon-green);font-weight:800}
+@media(max-width:420px){.intro-profile-row{gap:12px}.moldura-flutuante{width:clamp(125px,38vw,160px);height:clamp(125px,38vw,160px)}.xat-status{min-width:105px;padding:10px}.xat-status #status-text{font-size:11px}}
 .intro-title{font-size:clamp(22px,5vw,31px);font-weight:900;letter-spacing:1px;margin:0;background:linear-gradient(90deg,#39ff14,#fff,#39ff14);background-size:200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:moveGradient 4s linear infinite}.intro-subtitle{margin:8px 0 20px;color:#c6d8c4;font-size:12px;letter-spacing:2px;text-transform:uppercase}
 .intro-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn-entrar,.btn-xat,.btn-xatspace{font-weight:900;color:#061004;text-transform:uppercase;border:1px solid #39ff14;border-radius:12px;cursor:pointer;background:linear-gradient(120deg,#39ff14,#c7ffb8);box-shadow:0 0 18px #39ff1440;transition:.25s;padding:13px 18px;font-size:14px;letter-spacing:1px}.btn-entrar{grid-column:1/-1;padding:16px;font-size:17px}.btn-entrar:hover,.btn-xat:hover,.btn-xatspace:hover{transform:translateY(-3px);box-shadow:0 0 25px #39ff1480}.xat-submenu{display:none;flex-direction:column;gap:5px;margin-top:10px;background:#000d;padding:10px;border-radius:10px;border:1px solid var(--neon-green)}.xat-link{color:white;font-size:12px;font-weight:bold;padding:7px 15px;border-radius:5px;cursor:pointer}.xat-link:hover{background:#39ff1433}
 .perfil-header{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 26px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.82);z-index:10;flex-shrink:0;backdrop-filter:blur(12px)}.brand-wrap{display:flex;align-items:center;gap:13px}.brand-mark{width:42px;height:42px;border:1px solid var(--neon-green);border-radius:13px;display:grid;place-items:center;color:var(--neon-green);font-weight:900;box-shadow:0 0 16px #39ff1433}.perfil-header h1{font-size:clamp(17px,3vw,25px);margin:0;letter-spacing:1px;color:white}.perfil-header p{font-size:10px;letter-spacing:3px;color:var(--neon-green);font-weight:800;margin:4px 0 0}.header-tag{font-size:11px;color:#d9ffd2;border:1px solid var(--line);border-radius:30px;padding:8px 13px;white-space:nowrap}
@@ -80,6 +85,18 @@ img{content-visibility:auto;contain-intrinsic-size:300px 300px;image-rendering:-
 @media(max-width:850px){.home-grid{grid-template-columns:1fr}.quick-links{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-container{width:210px}}
 @media(max-width:650px){body{background-attachment:scroll}.perfil-header{padding:13px 15px}.header-tag{font-size:9px;padding:7px 9px}.main-wrapper{display:block}.nav-container{width:min(82vw,280px);position:absolute;inset:0 auto 0 0;height:100%;box-shadow:15px 0 35px #0008}.content-area{height:100%;padding:17px 14px}.nav-hidden .nav-container{transform:translateX(-105%)}.grid-gifs{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .label{font-size:9px}.quick-links{grid-template-columns:1fr 1fr}.hero-card{min-height:210px}.section-heading{align-items:start;flex-direction:column}.cursor-star{display:none!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* WELCOME TO fica acima da foto flutuante e do título da galeria. */
+#intro-screen .intro-kicker {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin: 0 0 10px;
+}
+#intro-screen .intro-profile-row {
+    margin-top: 0;
+}
+
 </style>
 </head>
 
@@ -89,10 +106,16 @@ img{content-visibility:auto;contain-intrinsic-size:300px 300px;image-rendering:-
     <div id="intro-screen">
         <div class="intro-panel">
             <p class="intro-kicker">WELCOME TO</p>
-            <div class="moldura-flutuante">
-                <img src="https://i.imgur.com/WMStmZZ.png" fetchpriority="high" decoding="async" draggable="false">
-                <div id="tommy-smoke" aria-hidden="true"></div>
-                <div id="status-dot" title="Checking status..."></div>
+            <div class="intro-profile-row">
+                <div class="moldura-flutuante">
+                    <img src="https://i.imgur.com/WMStmZZ.png" fetchpriority="high" decoding="async" draggable="false">
+                    <div id="tommy-smoke" aria-hidden="true"></div>
+                </div>
+                <div class="xat-status" aria-live="polite">
+                    <span id="status-dot" title="Checking status..."></span>
+                    <span id="status-text">Verificando status...</span>
+                    <small>STATUS NO XAT</small>
+                </div>
             </div>
             <h1 class="intro-title">TOMMY GIF GALLERY</h1>
             <p class="intro-subtitle">(100) Editables • 10K XATS</p>
@@ -319,14 +342,14 @@ img{content-visibility:auto;contain-intrinsic-size:300px 300px;image-rendering:-
 
         async function updateStatus() {
             const dot = document.getElementById('status-dot');
+            const statusText = document.getElementById('status-text');
             if (!dot || statusRequestInFlight) return;
 
             statusRequestInFlight = true;
             const targetUrl = 'https://illuxat.com/api/online/TommySheLby';
 
             async function fetchStatus(url) {
-                const res = await fetch(url, { cache: 'no-store' });
-                if (!res.ok) throw new Error('Status request failed: ' + res.status);
+                const res = await fetch(url);
                 return await res.json();
             }
 
@@ -339,38 +362,39 @@ img{content-visibility:auto;contain-intrinsic-size:300px 300px;image-rendering:-
                     json = await fetchStatus('https://corsproxy.io/?' + encodeURIComponent(targetUrl));
                 }
 
-                // Accept the common response formats returned by the xat status API.
-                let statusVal = null;
-                if (json && typeof json === 'object') {
-                    const data = json.data && typeof json.data === 'object' ? json.data : json;
-                    if (data.online !== undefined) statusVal = data.online;
-                    else if (data.isOnline !== undefined) statusVal = data.isOnline;
-                    else if (data.status !== undefined) statusVal = data.status;
-                    else if (json.status !== undefined) statusVal = json.status;
-                } else {
-                    statusVal = json;
+                let statusVal = "";
+
+                if (typeof json === 'object' && json !== null) {
+                    if (json.data && json.data.status) statusVal = json.data.status;
+                    else if (json.status) statusVal = json.status;
+                    else if (json.online !== undefined) statusVal = json.online ? "online" : "offline";
+                    else if (json.isOnline !== undefined) statusVal = json.isOnline ? "online" : "offline";
                 }
 
-                const normalized = String(statusVal).trim().toLowerCase();
-                const isOnline = statusVal === true || statusVal === 1 ||
-                    normalized === 'true' || normalized === '1' ||
-                    normalized === 'online' || normalized === 'connected';
+                const isOnline =
+                    String(statusVal).toLowerCase() === 'online' ||
+                    statusVal === true ||
+                    statusVal === 1;
 
-                // Only show green for a confirmed online response. Offline or unknown = red.
-                dot.style.backgroundColor = isOnline ? '#22c55e' : '#ef4444';
-                dot.title = '';
-                dot.setAttribute('aria-label', '');
+                if (isOnline) {
+                    dot.style.backgroundColor = "#22c55e";
+                    dot.title = "Online on xat";
+                    if (statusText) statusText.textContent = "Online";
+                } else {
+                    dot.style.backgroundColor = "#ef4444";
+                    dot.title = "Offline on xat";
+                    if (statusText) statusText.textContent = "Offline";
+                }
             } catch (e) {
-                console.error('Error loading xat status:', e);
-                dot.style.backgroundColor = '#ef4444';
-                dot.title = '';
-                dot.setAttribute('aria-label', '');
+                console.error("Error loading status:", e);
+                dot.style.backgroundColor = "#9e9e9e";
+                dot.title = "Unavailable";
+                if (statusText) statusText.textContent = "Indisponível";
             } finally {
                 statusRequestInFlight = false;
             }
         }
 
-        updateStatus();
         setInterval(updateStatus, 30000);
 
         function toggleChatMenu() {
