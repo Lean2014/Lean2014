@@ -706,6 +706,57 @@
             }
         }
 
+        /* New intro composition: framed avatar beside the entry controls. */
+        #intro-screen {
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .intro-stage {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(24px, 5vw, 72px);
+            padding: 28px 40px;
+            max-width: 100%;
+            box-sizing: border-box;
+            border: 1px solid var(--neon-green);
+            border-radius: 24px;
+            background: rgba(5, 5, 5, 0.5);
+            box-shadow: 0 0 25px rgba(57, 255, 20, 0.35);
+        }
+        .intro-stage .moldura-flutuante {
+            flex: 0 0 auto;
+            margin: 0;
+        }
+        .intro-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 150px;
+        }
+        .intro-actions .btn-entrar {
+            padding: 15px 38px;
+        }
+        @media (max-width: 650px) {
+            .intro-stage {
+                flex-direction: column;
+                gap: 24px;
+                padding: 24px 20px;
+            }
+            .intro-stage .moldura-flutuante {
+                width: min(240px, 65vw);
+                height: min(240px, 65vw);
+            }
+        }
+        @media (max-height: 450px) and (orientation: landscape) {
+            .intro-stage { flex-direction: row; padding: 12px 24px; }
+            .intro-stage .moldura-flutuante {
+                width: 55vh;
+                height: 55vh;
+            }
+        }
     </style>
 </head>
 
@@ -717,17 +768,19 @@
     </div>
 
     <div id="intro-screen">
-        <div class="moldura-flutuante">
-            <img src="https://i.imgur.com/WMStmZZ.png" fetchpriority="high" decoding="async" draggable="false">
-            <div id="tommy-smoke" aria-hidden="true"></div>
-            <div id="status-dot" title="Checking status..."></div>
-        </div>
-
-        <button class="btn-entrar" onclick="entrarGaleria()">Enter</button>
-        <button class="btn-xat" onclick="toggleChatMenu()">Chat</button>
-
-        <div id="xat-menu" class="xat-submenu">
-            <div onclick="irPara('https://xat.com/trade')" class="xat-link">Chat Trade</div>
+        <div class="intro-stage">
+            <div class="moldura-flutuante">
+                <img src="https://i.imgur.com/WMStmZZ.png" fetchpriority="high" decoding="async" draggable="false">
+                <div id="tommy-smoke" aria-hidden="true"></div>
+                <div id="status-dot" title="Checking status..."></div>
+            </div>
+            <div class="intro-actions">
+                <button class="btn-entrar" onclick="entrarGaleria()">Enter</button>
+                <button class="btn-xat" onclick="toggleChatMenu()">Chat</button>
+                <div id="xat-menu" class="xat-submenu">
+                    <div onclick="irPara('https://xat.com/trade')" class="xat-link">Chat Trade</div>
+                </div>
+            </div>
         </div>
     </div>
 
